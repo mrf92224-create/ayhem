@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine? ❤️</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff2e63, #ff6f91);
+        overflow-x: hidden;
+        color: white;
+        text-align: center;
+    }
+
+    .container {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.8em;
+        margin-bottom: 40px;
+        margin-top: 0;
+        word-wrap: break-word;
+    }
+
+    .buttons {
+        position: relative;
+        width: 100%;
+        max-width: 400px;
+        height: 150px;
+        margin: auto;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        position: absolute;
+        white-space: nowrap;
+    }
+
+    #yesBtn {
+        background: white;
+        color: #ff2e63;
+        left: 50px;
+        top: 50px;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: #222;
+        color: white;
+        left: 220px;
+        top: 50px;
+    }
+
+    #message {
+        display: none;
+        margin-top: 40px;
+        font-size: 1.4em;
+        animation: fadeIn 1.5s forwards;
+        padding: 20px;
+        line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Samsung A12 and tablets (720px) */
+    @media (max-width: 768px) {
+        body {
+            padding: 15px;
+        }
+
+        .container {
+            padding: 15px;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            max-width: 100%;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 0 10px;
+        }
+
+        button {
+            position: static;
+            width: 100%;
+            padding: 15px 30px;
+            font-size: 1.1em;
+        }
+
+        #yesBtn {
+            margin-bottom: 10px;
+        }
+
+        #message {
+            font-size: 1.1em;
+            padding: 15px 10px;
+        }
+    }
+
+    /* Small phones (480px) */
+    @media (max-width: 480px) {
+        body {
+            padding: 10px;
+        }
+
+        .container {
+            padding: 10px;
+        }
+
+        h1 {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 0 5px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1em;
+        }
+
+        #message {
+            font-size: 0.95em;
+            padding: 15px 8px;
+            line-height: 1.5;
+            margin-top: 30px;
+        }
+    }
+
+    /* Very small phones (under 375px) */
+    @media (max-width: 375px) {
+        h1 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 0.95em;
+            border-radius: 20px;
+        }
+
+        #message {
+            font-size: 0.9em;
+            padding: 12px 8px;
+            margin-top: 25px;
+        }
+    }
+
+    /* Landscape orientation */
+    @media (max-height: 600px) {
+        body {
+            min-height: auto;
+            padding: 5px;
+        }
+
+        .container {
+            padding: 5px;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .buttons {
+            height: auto;
+            gap: 10px;
+        }
+
+        #message {
+            margin-top: 15px;
+            font-size: 0.95em;
+            padding: 10px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine? ❤️</h1>
+
+    <div class="buttons" id="buttonBox">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+
+    <div id="message">
+        You chose YES ❤️<br><br>
+        yrruuuuh patek entiii , i love you so much. I can't even describe how much i admire you girl ,<br>
+         nheeb benti barcha , wlh mnjmch nowsfff gdh nheebk y3mryy , benti , lolti warnoubtyyyyyy <br>
+    take care aych benti wrod belk ala rohek , papatek maykhalikch w dima m3ak fi alf  khayba qbal behyyaaaaaaa <br>
+    mbeeeehi arnoubti chayta????
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const buttonBox = document.getElementById("buttonBox");
+
+    // Move NO button on click but keep inside .buttons div
+    noBtn.addEventListener("click", () => {
+        const maxX = buttonBox.clientWidth - noBtn.offsetWidth;
+        const maxY = buttonBox.clientHeight - noBtn.offsetHeight;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    });
+
+    // YES button shows message
+    yesBtn.addEventListener("click", () => {
+        buttonBox.style.display = "none";
+        message.style.display = "block";
+    });
+</script>
+
+</body>
+</html>
